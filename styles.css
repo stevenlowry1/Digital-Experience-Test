@@ -1,0 +1,211 @@
+:root {
+  --color-background: #f5f3ef;
+  --color-surface: rgba(255, 255, 255, 0.9);
+  --color-primary: #8c5a3c;
+  --color-accent: #a2c0ae;
+  --color-text: #2d2a26;
+  --color-muted: #6f6a66;
+  --shadow-soft: 0 20px 45px rgba(44, 31, 22, 0.08);
+  font-size: 16px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Source Sans 3', system-ui, -apple-system, BlinkMacSystemFont,
+    'Segoe UI', sans-serif;
+  color: var(--color-text);
+  background: var(--color-background);
+  min-height: 100vh;
+}
+
+.hero {
+  position: relative;
+  min-height: 40vh;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  background: url('https://images.unsplash.com/photo-1505691938895-1758d7feb511?auto=format&fit=crop&w=1600&q=80')
+      center/cover,
+    linear-gradient(135deg, #3f3b36, #24211f);
+  color: #fff;
+  overflow: hidden;
+}
+
+.hero__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(46, 35, 29, 0.75), rgba(33, 24, 20, 0.6));
+}
+
+.hero__content {
+  position: relative;
+  padding: 2rem;
+  max-width: 580px;
+  z-index: 1;
+}
+
+.hero__content h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.5rem, 4vw, 3.5rem);
+  letter-spacing: 0.05em;
+  margin-bottom: 1rem;
+}
+
+.hero__content p {
+  font-size: 1.125rem;
+  color: rgba(255, 255, 255, 0.82);
+  margin: 0;
+}
+
+main {
+  padding: clamp(1.5rem, 4vw, 3.5rem);
+  max-width: 1200px;
+  margin: -4rem auto 0;
+}
+
+.filters {
+  background: var(--color-surface);
+  backdrop-filter: blur(10px);
+  border-radius: 18px;
+  box-shadow: var(--shadow-soft);
+  padding: 1.5rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2.5rem;
+}
+
+.filters fieldset {
+  border: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.filters legend {
+  font-family: 'Playfair Display', serif;
+  letter-spacing: 0.05em;
+  font-size: 1.125rem;
+  color: var(--color-primary);
+}
+
+.filters label {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.filters select {
+  padding: 0.6rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid rgba(140, 90, 60, 0.25);
+  background: #fff;
+  font-size: 1rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.filters select:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(162, 192, 174, 0.4);
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+}
+
+.product-card {
+  background: #fff;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: var(--shadow-soft);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 24px 55px rgba(44, 31, 22, 0.16);
+}
+
+.product-card__image {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  background-size: cover;
+  background-position: center;
+}
+
+.product-card__badge {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  background: rgba(140, 90, 60, 0.92);
+  color: #fff;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+.product-card__body {
+  padding: 1.5rem;
+  display: grid;
+  gap: 0.75rem;
+  flex: 1;
+}
+
+.product-card__title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.35rem;
+  margin: 0;
+}
+
+.product-card__meta {
+  display: flex;
+  gap: 1rem;
+  font-size: 0.95rem;
+  color: var(--color-muted);
+}
+
+.product-card__description {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--color-text);
+  line-height: 1.6;
+}
+
+.footer {
+  text-align: center;
+  padding: 2.5rem 1rem 3.5rem;
+  color: var(--color-muted);
+  font-size: 0.95rem;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 3rem 1rem;
+  font-size: 1.1rem;
+  color: var(--color-muted);
+}
+
+@media (max-width: 600px) {
+  .filters {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    min-height: 50vh;
+  }
+}

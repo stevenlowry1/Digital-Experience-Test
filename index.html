@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Heritage Millwork Collection</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Source+Sans+3:wght@300;400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <div class="hero__overlay"></div>
+      <div class="hero__content">
+        <h1>Heritage Millwork Collection</h1>
+        <p>
+          Crafted details and timeless finishes for architects, designers, and homeowners.
+        </p>
+      </div>
+    </header>
+
+    <main>
+      <section class="filters" aria-label="Filter products">
+        <form id="filterForm">
+          <fieldset>
+            <legend>Product Type</legend>
+            <label>
+              <input type="checkbox" name="type" value="Door" checked />
+              Doors
+            </label>
+            <label>
+              <input type="checkbox" name="type" value="Window" checked />
+              Windows
+            </label>
+            <label>
+              <input type="checkbox" name="type" value="Trim" checked />
+              Trim
+            </label>
+          </fieldset>
+          <fieldset>
+            <legend>Style</legend>
+            <select name="style" id="styleSelect">
+              <option value="all">All Styles</option>
+              <option value="Modern Farmstead">Modern Farmstead</option>
+              <option value="Urban Loft">Urban Loft</option>
+              <option value="Coastal Breeze">Coastal Breeze</option>
+              <option value="Midnight Manor">Midnight Manor</option>
+            </select>
+          </fieldset>
+          <fieldset>
+            <legend>Color</legend>
+            <select name="color" id="colorSelect">
+              <option value="all">All Colors</option>
+              <option value="White">White</option>
+              <option value="Natural Oak">Natural Oak</option>
+              <option value="Espresso">Espresso</option>
+              <option value="Slate Gray">Slate Gray</option>
+            </select>
+          </fieldset>
+        </form>
+      </section>
+
+      <section class="products" aria-live="polite">
+        <div id="productGrid" class="product-grid"></div>
+        <p id="emptyState" class="empty-state" hidden>
+          No products match your filters. Adjust your selections to explore more of the collection.
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>Inspired craftsmanship. Lasting impressions.</p>
+    </footer>
+
+    <script src="script.js" type="module"></script>
+  </body>
+</html>
